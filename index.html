@@ -197,6 +197,33 @@ img.grande{display:block;max-width:100%;max-height:70vh;margin:0 auto 12px;borde
 .tpf-login .tpf-login__check input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--accent)}
 .tpf-login__carga{display:flex;align-items:center;gap:14px;padding:6px 0 10px;font-weight:600;color:var(--navy)}
 
+
+/* Ingreso: pantalla completa en dos partes, igual que Gestión Documental (variante «TPF») */
+.tpf-login__desc{display:none;margin:0}.tpf-login__pie,.tpf-login__lista{display:none}
+.tpf-login--tpf{padding:0;background:#fff;align-items:stretch}
+.tpf-login--tpf .tpf-login__card{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;flex-direction:row;min-height:100%}
+.tpf-login--tpf .tpf-login__side{display:flex;flex-direction:column;flex:0 0 45%;padding:48px;gap:12px;justify-content:space-between;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 26px),radial-gradient(circle at 100% 100%,#1F56B8 0,rgba(31,86,184,0) 45%),#0B3D91}
+.tpf-login--tpf .tpf-login__brand{flex-direction:row;align-items:center;gap:16px}
+.tpf-login--tpf .logo-tpf,.tpf-login--tpf .tpf-login__side .logo-tpf{height:40px;width:172px}
+.tpf-login--tpf .tpf-login__brand>div{border-left:1px solid rgba(255,255,255,.3);padding-left:16px}
+.tpf-login--tpf .tpf-login__app{font-size:18px;line-height:1.25}
+.tpf-login--tpf .tpf-login__org{text-transform:none;letter-spacing:0;font-size:13px;opacity:.78}
+.tpf-login--tpf .tpf-login__desc{display:block;text-wrap:balance;letter-spacing:-.01em;font-size:28px;line-height:1.3;font-weight:600;max-width:440px}
+.tpf-login--tpf .tpf-login__pie{display:block;font-size:13px;opacity:.65}
+.tpf-login--tpf .tpf-login__lista{display:flex;flex-direction:column;gap:16px;list-style:none;margin:28px 0 0;padding:0;max-width:560px;font-size:16px;line-height:1.45}
+.tpf-login__lista li{display:flex;align-items:flex-start;gap:14px;opacity:.92}
+.tpf-login__lista svg{width:24px;height:24px;flex:none;padding:4px;border-radius:50%;background:rgba(255,255,255,.18);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tpf-login--tpf .tpf-login__body{flex:1;width:100%;max-width:432px;margin:auto;padding:32px 24px}
+.tpf-login--tpf .tpf-login__title{font-size:24px;color:var(--text)}
+.tpf-login--tpf .tpf-login__lead{font-size:15px}
+@media(max-width:760px){
+.tpf-login--tpf .tpf-login__card{flex-direction:column}
+.tpf-login--tpf .tpf-login__side{flex:none;padding:26px 20px 24px;gap:18px}
+.tpf-login--tpf .logo-tpf,.tpf-login--tpf .tpf-login__side .logo-tpf{height:32px;width:138px}.tpf-login--tpf .tpf-login__app{font-size:17px}
+.tpf-login--tpf .tpf-login__desc{font-size:19px}.tpf-login--tpf .tpf-login__pie{display:none}
+.tpf-login--tpf .tpf-login__lista{margin-top:14px;gap:9px;font-size:13.5px}.tpf-login__lista svg{width:20px;height:20px}.tpf-login__lista li{gap:10px}
+.tpf-login--tpf .tpf-login__body{margin:0 auto;padding:24px 20px}
+}
 /* ===== Diseño v5 (identidad TPF): colores, letra y logo como en Gestión Documental. Solo cambia la apariencia. ===== */
 .logo-tpf{display:block;background:var(--logo) left center/contain no-repeat;height:32px;width:138px;flex:none}
 .i{width:20px;height:20px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -438,7 +465,7 @@ function actualizar(sinCopia){
     function(e){if(!S.token)return;if(!e.red)toast(e.message);if(sinCopia)setTimeout(function(){actualizar(true)},5000)});
 }
 /** Pantalla para pedir acceso; un administrador la aprueba desde Usuarios. */
-function marcoLogin(cuerpo){var lado=document.querySelector('.tpf-login__side');$('root').innerHTML='<div class="tpf-login"><div class="tpf-login__card">'+(lado?lado.outerHTML:'')+'<div class="tpf-login__body">'+cuerpo+'</div></div></div>'}
+function marcoLogin(cuerpo){var lado=document.querySelector('.tpf-login__side');$('root').innerHTML='<div class="tpf-login tpf-login--tpf"><div class="tpf-login__card">'+(lado?lado.outerHTML:'')+'<div class="tpf-login__body">'+cuerpo+'</div></div></div>'}
 function verRegistro(){
   marcoLogin('<h2 class="tpf-login__title">Solicitar acceso</h2><p class="tpf-login__lead">Complete sus datos. Un administrador revisará su solicitud y le asignará un rol.</p>'+
     '<label class="tpf-login__label" for="rnombre">Nombre</label><input class="tpf-login__input" id="rnombre" type="text" autocomplete="name">'+
@@ -521,7 +548,7 @@ ANCHO.addEventListener('change',function(){if(S.d&&(S.vista==='recepciones'||S.v
 var TITULOS={recepciones:'Recepciones',form:'Registrar recepción',detalle:'Acta de recepción',avance:'Avance P-3',cierre:'Cierre mensual',usuarios:'Usuarios'};
 function pintar(){
   if(!S.token||!S.d){
-    $('root').innerHTML='<div class="tpf-login"><div class="tpf-login__card"><div class="tpf-login__side"><div class="tpf-login__brand"><span class="logo-tpf" role="img" aria-label="TPF"></span><div><span class="tpf-login__org">TPF Ingeniería · Metro Línea 6 Extensión</span><span class="tpf-login__app">Recepción de suministros</span></div></div></div>'+
+    $('root').innerHTML='<div class="tpf-login tpf-login--tpf"><div class="tpf-login__card"><div class="tpf-login__side"><div class="tpf-login__brand"><span class="logo-tpf" role="img" aria-label="TPF"></span><div><span class="tpf-login__app">Recepción de suministros</span><span class="tpf-login__org">TPF Ingeniería · Metro Línea 6 Extensión</span></div></div><div class="tpf-login__info"><p class="tpf-login__desc">Recepción | Actas y Avances</p><ul class="tpf-login__lista"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg><span>Registra la recepción en terreno, aunque no haya señal.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg><span>Las fotos y los documentos se envían solos al volver la conexión.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg><span>Calidad revisa el avance P-3 y emite el acta de recepción.</span></li></ul></div><div class="tpf-login__pie">TPF Getinsa Euroestudios · Chile</div></div>'+
       '<div class="tpf-login__body"><h2 class="tpf-login__title">Iniciar sesión</h2><p class="tpf-login__lead">Ingrese con el correo y la contraseña asignados por el administrador.</p>'+
       '<label class="tpf-login__label" for="correo">Correo</label><input class="tpf-login__input" id="correo" type="email" autocomplete="username" placeholder="nombre@empresa.cl">'+
       '<label class="tpf-login__label" for="clave">Contraseña</label><div class="tpf-login__pass"><input class="tpf-login__input" id="clave" type="password" autocomplete="current-password" placeholder="Contraseña" onkeydown="if(event.key===\'Enter\')ingresar(document.querySelector(\'.tpf-login__submit\'))"><button type="button" class="tpf-login__toggle" onclick="mostrarClave(this)">Mostrar</button></div>'+
