@@ -8,5 +8,8 @@
     if (m) { localStorage.setItem(k, decodeURIComponent(m[1])); history.replaceState(null, '', location.pathname + location.search); }
     url = localStorage.getItem(k) || '';
   } catch (e) {}
-  window.RS_CONFIG = { API_URL: url };
+  // Cada servidor guarda lo suyo: la sesión y lo pendiente de uno no se envían a otro.
+  var h = 0;
+  for (var i = 0; i < url.length; i++) h = (h * 31 + url.charCodeAt(i)) >>> 0;
+  window.RS_CONFIG = { API_URL: url, NS: url ? '_' + h.toString(36) : '' };
 })();

@@ -318,7 +318,7 @@ function dma(f){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||'');return m?m[3]+'-'+m
 function hoy(){var t=new Date();return new Date(t.getTime()-t.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},5000)}
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return false}}
+function ls(k,v){try{k+=(window.RS_CONFIG&&RS_CONFIG.NS)||'';if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return false}}
 function chip(estado){var c=estado==='Anulada'?'c-bad':estado==='Emitida'?'c-warn':'';return '<span class="chip '+c+'">'+esc(estado==='Emitida'?'Falta firma':estado==='Firmada'?'✓ Firmada':estado)+'</span>'}
 
 /* ── servidor ── */
@@ -360,7 +360,7 @@ function cola(){var t=colaTodo(),o={};Object.keys(t).forEach(function(k){if(mio(
 function guardarCola(c){var t=colaTodo();Object.keys(t).forEach(function(k){if(mio(t[k]))delete t[k]});Object.keys(c).forEach(function(k){c[k].u=yo();t[k]=c[k]});return ls('rs_cola',JSON.stringify(t))===true}
 function idb(modo,fn){
   return new Promise(function(ok,mal){
-    var a=indexedDB.open('rs_evidencias',1);
+    var a=indexedDB.open('rs_evidencias'+((window.RS_CONFIG&&RS_CONFIG.NS)||''),1);
     a.onupgradeneeded=function(){a.result.createObjectStore('f',{keyPath:'clientId'})};
     a.onerror=function(){mal(a.error)};
     a.onsuccess=function(){var t=a.result.transaction('f',modo),q=fn(t.objectStore('f'));t.oncomplete=function(){ok(q.result)};t.onerror=t.onabort=function(){mal(t.error)}};
