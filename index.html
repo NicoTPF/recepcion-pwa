@@ -383,7 +383,7 @@ function volverAlLugar(){
   if(!l||l.u!==yo())return;
   var x=l.k&&cola()[l.k];
   if(l.vista==='form'&&x){S.form={datos:x.datos,rev:x.rev,motivo:x.motivo,estado:x.estado||'Borrador'};S.paso=l.paso||1;S.abiertos={};S.vista='form'}
-  else if(l.vista==='avance'||l.vista==='cierre')S.vista=l.vista;
+  else if(l.vista==='avance')S.vista=l.vista;
 }
 
 var sincronizando=false,avance='';
@@ -504,7 +504,7 @@ function salir(){
 function puede(rol){var n={lector:1,inspector:2,calidad:3,admin:4};return n[S.d.usuario.rol]>=n[rol]}
 
 /* ── marco ── */
-var VISTAS=[['recepciones','Recepciones'],['avance','Avance P-3'],['cierre','Cierre mensual']];
+var VISTAS=[['recepciones','Recepciones'],['avance','Avance P-3']];
 var SVGS={
   recepciones:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
   avance:'<path d="M5 20V10M12 20V4M19 20v-7"/>',

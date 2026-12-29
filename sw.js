@@ -1,5 +1,5 @@
 // Service worker de Recepción. Guarda la app en el teléfono para abrirla sin internet.
-const VERSION = 'recepcion-v3';
+const VERSION = 'recepcion-v4';
 const ARCHIVOS = ['./', './index.html', './config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 

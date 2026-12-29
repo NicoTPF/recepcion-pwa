@@ -10,7 +10,7 @@ var API_PERMITIDAS_ = [
   'guardarRecepcion', 'emitirActa', 'anularActa', 'eliminarRecepcion', 'subirEvidencia', 'verArchivo',
   'fotosRecepcion', 'elegirFotos', 'pdfActa', 'asignarItem', 'validarImputacion',
   'guardarItems', 'activarItem', 'eliminarItems', 'avanceP3', 'generarP3', 'guardarPlantillaP3',
-  'borradorCierre', 'emitirCierre', 'verCierre', 'definirEnProceso',
+  'definirEnProceso',
   'resolverSolicitud', 'listarUsuarios', 'guardarUsuario', 'cerrarSesionesDe'
 ];
 

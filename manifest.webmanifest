@@ -1,7 +1,7 @@
 {
   "name": "Recepción de suministros",
   "short_name": "Recepción",
-  "description": "Recepción de suministros P-3 y cierre mensual.",
+  "description": "Recepción de suministros P-3.",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",
